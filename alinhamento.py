@@ -1,6 +1,7 @@
 import os, time, json, re, random, html
 import pandas as pd
 import gspread
+from sheets_espera import ClienteComEspera
 from gspread_dataframe import set_with_dataframe
 from google.oauth2.service_account import Credentials
 from google import genai
@@ -159,7 +160,7 @@ genai_client = genai.Client(api_key=GEMINI_API_KEY)
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets",
           "https://www.googleapis.com/auth/drive"]
 creds = Credentials.from_service_account_file(CREDENTIALS_JSON, scopes=SCOPES)
-gc = gspread.authorize(creds)
+gc = gspread.authorize(creds, http_client=ClienteComEspera)
 sh = gc.open_by_key(PLANILHA)
 
 def norm_find_col(df, name):

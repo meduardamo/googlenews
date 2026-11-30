@@ -6,6 +6,7 @@ import pandas as pd
 from newspaper import Article
 
 import gspread
+from sheets_espera import ClienteComEspera
 from gspread_dataframe import set_with_dataframe
 from google.oauth2.service_account import Credentials
 
@@ -418,7 +419,7 @@ class ColetorNoticias:
             "https://www.googleapis.com/auth/drive",
         ]
         creds = Credentials.from_service_account_file(creds_path, scopes=scopes)
-        return gspread.authorize(creds)
+        return gspread.authorize(creds, http_client=ClienteComEspera)
 
     def _build_ws_cache(self, sh):
         """Carrega todas as abas de uma vez (1 read request) e popula o cache."""
