@@ -20,7 +20,7 @@ TIT_COL  = os.getenv("ALIGN_COL_TITULO", "titulo")
 RES_COL  = os.getenv("ALIGN_COL_RESUMO", "resumo")
 BODY_COL = os.getenv("ALIGN_COL_TEXTO", "texto_completo")
 
-OUT_ALINH_COL = os.getenv("ALIGN_COL_SAIDA1", "Alinhamento")
+OUT_ALINH_COL = os.getenv("ALIGN_COL_SAIDA1", "Relevância")
 OUT_JUST_COL  = os.getenv("ALIGN_COL_SAIDA2", "Justificativa")
 
 BATCH_SIZE = int(os.getenv("ALIGN_BATCH_SIZE", "20"))
@@ -349,6 +349,9 @@ def process_sheet(ws):
         return
 
     df.columns = [c.strip() for c in df.columns]
+    # Coluna se chamava Alinhamento até 10/12/2026: renomeia e regrava com o nome novo.
+    if OUT_ALINH_COL not in df.columns and "Alinhamento" in df.columns:
+        df = df.rename(columns={"Alinhamento": OUT_ALINH_COL})
 
     tit_col  = norm_find_col(df, TIT_COL)
     res_col  = norm_find_col(df, RES_COL)
