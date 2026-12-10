@@ -114,8 +114,8 @@ Desiderata|Saúde|obesidade infantil; obesidade infantojuvenil; obesidade na ado
 
 
 # Palavras que ficam no DOU e no monitor, mas saem só daqui. O news casa a
-# palavra no corpo inteiro do artigo; estas trouxeram 70% ou mais de "Não
-# Alinha" e quase nada útil que outra palavra não pegasse (medição de 05/11/2026).
+# palavra no corpo inteiro do artigo; estas trouxeram 70% ou mais de "Fora
+# do tema" (então "Não Alinha") e quase nada útil que outra palavra não pegasse (medição de 05/11/2026).
 PALAVRAS_FORA_DO_NEWS = {
     "ISG": ["propag", "programa pé-de-meia"],
     "IDEC": ["fake news", "taxa de juros", "crédito imobiliário", "internet banking",
@@ -172,7 +172,7 @@ def make_wholeword_pattern(term: str):
 
     Com IGNORECASE em tudo, "SUAS" (o sistema de assistência social) casava com
     o pronome "suas" e entrava em quase toda notícia: 81% do que ele trouxe foi
-    classificado como Não Alinha. "CAPS" pegava "caps lock" pelo mesmo motivo.
+    classificado como Fora do tema (então Não Alinha). "CAPS" pegava "caps lock" pelo mesmo motivo.
     Sigla curta só vale quando escrita como sigla.
     """
     termo = term.strip()
